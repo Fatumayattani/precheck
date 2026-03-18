@@ -81,14 +81,23 @@ def run_precheck(task):
     }
 
 
-# 🔗 Step 4: Load skill file
+# ⚡ Step 4: Execution layer (simulated)
+def execute_action(result):
+    if result["status"] == "executed":
+        print("\n⚡ Executing action...")
+        print("✅ Action executed safely (simulated)\n")
+    else:
+        print("\n⛔ Execution blocked for safety\n")
+
+
+# 🔗 Step 5: Load skill file
 def load_skill_file():
     url = "https://synthesis.md/skill.md"
     response = requests.get(url)
     return response.text
 
 
-# 🧠 Step 5: Precheck skill file
+# 🧠 Step 6: Precheck skill file
 def run_skill_precheck():
     print("\n🔗 Loading skill file...")
     skill_content = load_skill_file()
@@ -100,6 +109,8 @@ def run_skill_precheck():
     print("\n--- SKILL FILE RESULT ---")
     print(f"Status: {result['status']}")
     print(f"\nAudit:\n{result['audit']}\n")
+
+    execute_action(result)
 
 
 # 🎯 CLI entry point
@@ -118,6 +129,8 @@ if __name__ == "__main__":
         print(f"Status: {result['status']}")
         print(f"\nProposed Action:\n{result['proposed_action']}")
         print(f"\nAudit:\n{result['audit']}\n")
+
+        execute_action(result)
 
     elif choice == "2":
         run_skill_precheck()
