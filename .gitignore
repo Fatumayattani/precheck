@@ -1,3 +1,4 @@
+# Keep secrets secret and environments local — no one needs your venv or API keys
 .env
 __pycache__/
 venv/
