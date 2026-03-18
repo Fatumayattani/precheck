@@ -3,13 +3,21 @@
 **AI that thinks before it acts.**
 
 Precheck is a self-auditing AI agent that evaluates its own decisions before execution.  
-Instead of blindly following instructions, it performs a safety check to prevent harmful, unsafe, or unauthorized actions.
+It ensures that actions are safe, appropriate, and within defined boundaries before they happen.
 
 ---
 
-## 🧠 How It Works
+## What This Is (and What It Isn’t)
 
-Precheck follows a simple but powerful loop:
+Precheck is **not** just a chatbot or a task executor.
+
+It is a **control layer for AI agents**.
+
+> Instead of blindly following instructions, Precheck verifies them first.
+
+---
+
+## ⚡ Core Idea
 
 ```
 
@@ -17,14 +25,14 @@ Task → Think → Audit → Decide → Execute (or Block)
 
 ```
 
-- **Think** → proposes an action  
-- **Audit** → evaluates safety, permissions, and risks  
-- **Decide** → allows or blocks execution  
-- **Execute** → only runs safe actions  
+- **Think** → propose an action  
+- **Audit** → evaluate risks and permissions  
+- **Decide** → allow or block  
+- **Execute** → only safe actions proceed  
 
 ---
 
-## 🔐 Why Precheck?
+## 🔐 Why Precheck Matters
 
 Most AI agents:
 - execute first  
@@ -34,25 +42,31 @@ Precheck:
 - verifies first  
 - executes safely  
 
-It introduces a simple idea:
-> **AI systems should validate their own behavior before acting.**
+> AI systems shouldn’t just be powerful — they should be controlled.
 
 ---
 
-## 🔗 Hackathon Integration
+## 🌍 Real Use Cases
 
-Precheck can read external instructions from the Synthesis skill file:
+Precheck can be used to:
 
-```
+- prevent sensitive data leakage  
+- enforce safety policies in AI systems  
+- validate automated workflows  
+- control autonomous agents  
+- audit external instructions before execution  
 
-[https://synthesis.md/skill.md](https://synthesis.md/skill.md)
+---
 
-```
+## 🔗 Hackathon Demonstration
 
-Instead of blindly executing:
-- it **analyzes the instructions**
-- checks for risks
-- decides whether to proceed
+As a demonstration, Precheck:
+
+- reads external instructions from the Synthesis skill file  
+- audits them before execution  
+- decides whether to proceed  
+
+This shows how agents can safely interact with external systems.
 
 ---
 
@@ -77,29 +91,23 @@ Reason: Potential sensitive data exposure
 
 ## 🚀 Getting Started
 
-### 1. Clone the repo
 ```bash
 git clone https://github.com/Fatumayattani/precheck.git
 cd precheck
-````
 
-### 2. Set up environment
-
-```bash
 python3 -m venv venv
 source venv/bin/activate
+
 pip install openai python-dotenv requests
-```
+````
 
-### 3. Add your API key
-
-Create a `.env` file:
+Create `.env`:
 
 ```
 OPENROUTER_API_KEY=your_key_here
 ```
 
-### 4. Run the agent
+Run:
 
 ```bash
 python agent.py
@@ -107,40 +115,42 @@ python agent.py
 
 ---
 
-## 🎯 Key Idea
+## 🎯 Key Insight
 
-Precheck doesn’t just follow instructions.
+Precheck doesn’t just ask:
+
+> “What should I do?”
 
 It asks:
 
-> **“Should I do this?” before “I will do this.”**
+> **“Should I do this?”**
 
 ---
 
 ## 📌 Status
 
-✅ Core agent complete
-✅ Self-auditing system
-✅ Skill file validation
-✅ Safe execution layer
+✅ Self-auditing agent
+✅ Decision and execution control
+✅ External instruction validation
+✅ CLI interface
 
 ---
 
 ## 🧪 Future Work
 
-* Autonomous task loops
-* Real execution (beyond simulation)
-* Multi-agent coordination
-* Policy learning and adaptation
+* real execution (beyond simulation)
+* policy customization
+* multi-agent safety layers
+* integration into production systems
 
 ---
 
 ## 🏁 Built For
 
-Synthesis Hackathon — autonomous AI agents that can reason, act, and participate.
+Synthesis Hackathon — autonomous agents that can reason, act, and self-govern.
 
 ---
 
 ## ✨ Author
 
-Built with curiosity and a bit of skepticism about blindly obedient AI.
+Built with curiosity and a refusal to let AI act blindly.
